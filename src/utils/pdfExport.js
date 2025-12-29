@@ -7,7 +7,7 @@ export const exportToPDF = (products, shopName = 'My Shop') => {
 
     // Add Header
     doc.setFontSize(20);
-    doc.setTextColor(2, 132, 199); // primary-600
+    doc.setTextColor(79, 70, 229); // indigo-600
     doc.text(shopName, 14, 22);
 
     doc.setFontSize(11);
@@ -18,7 +18,7 @@ export const exportToPDF = (products, shopName = 'My Shop') => {
     const tableData = products.map(p => [
         p.name,
         p.quantity.toString(),
-        `$${Number(p.price).toFixed(2)}`
+        `Rs. ${Number(p.price).toFixed(2)}`
     ]);
 
     doc.autoTable({
@@ -26,7 +26,7 @@ export const exportToPDF = (products, shopName = 'My Shop') => {
         head: [['Product Name', 'Quantity', 'Price']],
         body: tableData,
         theme: 'striped',
-        headStyles: { fillColor: [2, 132, 199] },
+        headStyles: { fillColor: [79, 70, 229] },
         margin: { top: 40 },
     });
 

@@ -29,20 +29,20 @@ export function ToastProvider({ children }) {
                 {toasts.map((toast) => (
                     <div
                         key={toast.id}
-                        className={`flex items-center gap-3 p-4 rounded-2xl glass-panel animate-in slide-in-from-right fade-in duration-300 ${toast.type === 'success' ? 'border-green-500/30' :
-                                toast.type === 'error' ? 'border-red-500/30' : 'border-primary-500/30'
+                        className={`flex items-center gap-3 p-4 rounded-xl border shadow-2xl animate-in slide-in-from-right fade-in duration-300 bg-[#0f172a] ${toast.type === 'success' ? 'border-green-500/30' :
+                                toast.type === 'error' ? 'border-red-500/30' : 'border-indigo-500/30'
                             }`}
                     >
-                        <div className={`p-2 rounded-lg ${toast.type === 'success' ? 'bg-green-500/20 text-green-400' :
-                                toast.type === 'error' ? 'bg-red-500/20 text-red-400' : 'bg-primary-500/20 text-primary-400'
+                        <div className={`p-2 rounded-lg ${toast.type === 'success' ? 'bg-green-500/10 text-green-400' :
+                                toast.type === 'error' ? 'bg-red-500/10 text-red-500' : 'bg-indigo-500/10 text-indigo-400'
                             }`}>
                             {toast.type === 'success' ? <CheckCircle size={18} /> :
                                 toast.type === 'error' ? <AlertCircle size={18} /> : <Info size={18} />}
                         </div>
-                        <p className="flex-1 text-sm font-medium text-white">{toast.message}</p>
+                        <p className="flex-1 text-sm font-semibold text-slate-200">{toast.message}</p>
                         <button
                             onClick={() => removeToast(toast.id)}
-                            className="text-white/40 hover:text-white transition-colors"
+                            className="text-slate-500 hover:text-white transition-colors"
                         >
                             <X size={16} />
                         </button>

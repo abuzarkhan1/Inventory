@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { LogOut, Package } from 'lucide-react';
+import { LogOut, LayoutGrid } from 'lucide-react';
 
 export default function Navbar() {
     const { user, logout } = useAuth();
@@ -17,30 +17,28 @@ export default function Navbar() {
     }
 
     return (
-        <nav className="sticky top-0 z-50 px-4 py-4 sm:px-6 lg:px-8">
-            <div className="max-w-7xl mx-auto">
-                <div className="glass-panel px-6 py-4 rounded-3xl flex justify-between items-center border-white/10 ring-1 ring-white/5">
+        <nav className="border-b border-white/5 bg-[#030712]/80 backdrop-blur-md sticky top-0 z-50">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="flex justify-between h-16 items-center">
                     <div className="flex items-center">
-                        <Link to="/" className="flex items-center gap-3">
-                            <div className="bg-primary-500 p-2.5 rounded-2xl text-white shadow-lg shadow-primary-500/20">
-                                <Package size={22} />
-                            </div>
-                            <span className="text-2xl font-black bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent tracking-tight">
-                                Inventory
+                        <Link to="/" className="flex items-center gap-2.5 group">
+                            <span className="text-xl font-bold text-white tracking-tight">
+                                Inventory<span className="text-indigo-500">Pro</span>
                             </span>
                         </Link>
                     </div>
 
-                    <div className="flex items-center gap-6">
-                        <span className="text-sm font-medium text-gray-400 hidden sm:inline-block border-r border-white/10 pr-6">
-                            {user?.email}
-                        </span>
+                    <div className="flex items-center gap-4">
+                        <div className="hidden sm:flex flex-col items-end border-r border-white/10 pr-4">
+                            <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">Account</span>
+                            <span className="text-sm font-semibold text-slate-300">{user?.email}</span>
+                        </div>
                         <button
                             onClick={handleLogout}
-                            className="flex items-center gap-2 text-gray-400 hover:text-red-400 px-4 py-2 rounded-xl hover:bg-red-500/10 transition-all duration-300 active:scale-95"
+                            className="flex items-center gap-2 text-slate-400 hover:text-white px-3 py-2 rounded-lg hover:bg-white/5 transition-all"
                         >
                             <LogOut size={18} />
-                            <span className="text-sm font-bold">Logout</span>
+                            <span className="text-sm font-bold">Sign Out</span>
                         </button>
                     </div>
                 </div>

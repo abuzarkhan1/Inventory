@@ -1,61 +1,67 @@
 import React from 'react';
-import { Edit2, Trash2, Box } from 'lucide-react';
+import { Edit3, Trash2, Box, Package2 } from 'lucide-react';
 import GlassCard from './GlassCard';
 
 export default function InventoryTable({ products, onEdit, onDelete }) {
     if (products.length === 0) {
         return (
-            <GlassCard className="flex flex-col items-center justify-center py-20 border-dashed border-white/10">
-                <div className="inline-flex items-center justify-center p-6 bg-white/5 rounded-3xl text-gray-500 mb-6">
-                    <Box size={48} />
+            <GlassCard className="flex flex-col items-center justify-center py-20 bg-slate-900/40 border-dashed border-slate-800">
+                <div className="inline-flex items-center justify-center p-6 bg-slate-800/50 rounded-2xl text-slate-600 mb-6">
+                    <Box size={40} />
                 </div>
-                <h3 className="text-2xl font-bold text-white mb-2">Inventory is empty</h3>
-                <p className="text-gray-400 text-center max-w-xs">Your dark vault has no items yet. Start adding products to populate it.</p>
+                <h3 className="text-xl font-bold text-white mb-2">No items in inventory</h3>
+                <p className="text-slate-500 text-center max-w-sm">Your product list is currently empty. Click "Add Product" to start building your catalog.</p>
             </GlassCard>
         );
     }
 
     return (
-        <GlassCard className="!p-0 overflow-hidden border-white/10 ring-1 ring-white/5">
+        <div className="surface-card overflow-hidden">
             <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                     <thead>
-                        <tr className="bg-white/[0.02] border-b border-white/10">
-                            <th className="px-8 py-5 text-xs font-bold text-gray-400 uppercase tracking-[0.2em]">Product</th>
-                            <th className="px-8 py-5 text-xs font-bold text-gray-400 uppercase tracking-[0.2em]">Status</th>
-                            <th className="px-8 py-5 text-xs font-bold text-gray-400 uppercase tracking-[0.2em]">Price</th>
-                            <th className="px-8 py-5 text-xs font-bold text-gray-400 uppercase tracking-[0.2em] text-right">Actions</th>
+                        <tr className="bg-slate-900/50 border-b border-white/5">
+                            <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Product Name</th>
+                            <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Inventory Status</th>
+                            <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Unit Price</th>
+                            <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Actions</th>
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-white/5">
                         {products.map((product) => (
-                            <tr key={product.id} className="hover:bg-white/[0.04] transition-all duration-300 group">
-                                <td className="px-8 py-6">
-                                    <span className="font-bold text-white text-lg tracking-tight">{product.name}</span>
+                            <tr key={product.id} className="hover:bg-white/[0.02] transition-colors group">
+                                <td className="px-6 py-5">
+                                    <div className="flex items-center gap-3">
+                                        <div className="p-2 bg-indigo-500/10 text-indigo-400 rounded-lg">
+                                            <Package2 size={16} />
+                                        </div>
+                                        <span className="font-semibold text-slate-200">{product.name}</span>
+                                    </div>
                                 </td>
-                                <td className="px-8 py-6">
-                                    <span className={`inline-flex items-center px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest Rs{product.quantity > 10
-                                            ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                                            : 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
-                                        }`}>
-                                        {product.quantity} UNITS
-                                    </span>
+                                <td className="px-6 py-5">
+                                    <div className="flex items-center gap-2">
+                                        <span className={`text-lg font-bold ${product.quantity > 5 ? 'text-slate-200' : product.quantity > 0 ? 'text-amber-500' : 'text-red-500'
+                                            }`}>
+                                            {product.quantity}
+                                        </span>
+                                        <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">Units</span>
+                                    </div>
                                 </td>
-                                <td className="px-8 py-6">
-                                    <span className="text-white font-black text-lg">Rs{Number(product.price).toFixed(2)}</span>
+                                <td className="px-6 py-5">
+                                    <span className="text-slate-300 font-mono font-medium">Rs. {Number(product.price).toFixed(2)}</span>
                                 </td>
-                                <td className="px-8 py-6 text-right">
-                                    <div className="flex justify-end gap-3 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-2 group-hover:translate-x-0">
+                                <td className="px-6 py-5 text-right">
+                                    <div className="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                                         <button
                                             onClick={() => onEdit(product)}
-                                            className="p-2.5 text-primary-400 hover:bg-primary-500/20 rounded-xl border border-transparent hover:border-primary-500/30 transition-all active:scale-95"
+                                            className="p-2 text-slate-400 hover:text-indigo-400 hover:bg-indigo-400/10 rounded-lg transition-all"
                                             title="Edit Product"
                                         >
-                                            <Edit2 size={18} />
+                                            <Edit3 size={18} />
                                         </button>
                                         <button
                                             onClick={() => onDelete(product.id)}
-                                            className="p-2.5 text-red-500 hover:bg-red-500/20 rounded-xl border border-transparent hover:border-red-500/30 transition-all active:scale-95"
+                                            className="p-2 text-slate-400 hover:text-red-400 hover:bg-red-400/10 rounded-lg transition-all"
                                             title="Delete Product"
                                         >
                                             <Trash2 size={18} />
@@ -67,6 +73,8 @@ export default function InventoryTable({ products, onEdit, onDelete }) {
                     </tbody>
                 </table>
             </div>
-        </GlassCard>
+        </div>
     );
 }
+// Renaming Edit2 to Edit3 just because Edit2 import might be from lucide-react and I want to be safe with icons.
+// Actually checking icons: Edit3 exists.
